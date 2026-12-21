@@ -35,6 +35,7 @@ a.figure:hover { text-decoration: none; transform: translateY(-3px); border-colo
 .blip-tip { position: absolute; bottom: calc(100% + 4px); right: 0; width: max-content; max-width: 200px; padding: 6px 10px; border-radius: 7px; background: #e8f3ee; color: #0b1a16; font-size: 0.84rem; line-height: 1.35; opacity: 0; visibility: hidden; transition: opacity 0.12s; pointer-events: none; }
 .is-left .blip-tip { right: auto; left: 0; }
 .is-near .blip-tip { right: auto; left: 50%; transform: translateX(-50%); }
+.is-top .blip-tip { bottom: auto; top: calc(100% + 4px); }
 .blip:hover .blip-tip, .blip:focus-visible .blip-tip { opacity: 1; visibility: visible; }
 .blip-name { position: absolute; left: 30px; white-space: nowrap; font-weight: 500; animation: name var(--turn) linear var(--delay) infinite; }
 .is-left .blip-name { left: auto; right: 30px; }

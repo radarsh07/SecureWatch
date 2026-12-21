@@ -22,7 +22,7 @@ export default function Radar({ blips, rings = [0.25, 0.5, 0.75, 1], children })
       {blips.map((b) => {
         const turn = (b.angle * Math.PI) / 180
         const props = {
-          className: `blip sev-${b.severity.toLowerCase()}${b.angle % 360 > 180 ? ' is-left' : ''}${b.radius < 0.4 ? ' is-near' : ''}`,
+          className: `blip sev-${b.severity.toLowerCase()}${b.angle % 360 > 180 ? ' is-left' : ''}${b.radius < 0.4 ? ' is-near' : ''}${b.radius * Math.cos(turn) > 0.6 ? ' is-top' : ''}`,
           style: {
             left: `${50 + 50 * b.radius * Math.sin(turn)}%`,
             top: `${50 - 50 * b.radius * Math.cos(turn)}%`,
