@@ -145,7 +145,7 @@ Everything is set with environment variables.
 
 | | |
 |---|---|
-| ![Sign in](docs/screenshots/01-login.png) Sign in | ![Events](docs/screenshots/03-events.png) Events |
+| ![Sign in](docs/screenshots/01-sign-in.png) Sign in | ![Events](docs/screenshots/03-events.png) Events |
 | ![Event review](docs/screenshots/04-event-review.png) Reviewing an event | ![Alerts](docs/screenshots/05-alerts.png) Alerts |
 | ![Alert](docs/screenshots/06-alert-detail.png) Investigating an alert | ![Detection](docs/screenshots/07-detection.png) Detection rules and simulator |
 | ![IP](docs/screenshots/08-ip-profile.png) IP investigation | ![Audit](docs/screenshots/09-audit.png) Audit trail |
