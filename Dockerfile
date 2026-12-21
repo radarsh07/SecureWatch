@@ -20,6 +20,6 @@ FROM eclipse-temurin:17-jre-alpine
 RUN addgroup -S app && adduser -S app -G app
 USER app
 COPY --from=backend /app/target/securewatch.jar /app/securewatch.jar
-ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=65 -XX:+UseSerialGC -Xss512k"
+ENV JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=45 -XX:+UseSerialGC -Xss512k"
 EXPOSE 8080
 CMD ["java", "-jar", "/app/securewatch.jar"]

@@ -3,6 +3,12 @@
 The `Dockerfile` builds one image that serves both the API and the website. It runs on any Docker host
 with a MySQL 8 database. These are the steps for [Railway](https://railway.com).
 
+**Cost: $0.** Checked in December 2026: new accounts get a 30-day trial, then can move to the Free plan,
+which does not expire. Neither needs a card. The Free plan gives each service 0.5 GB of memory and
+includes $5 of usage a month; if that runs out, the site stops until the next month. The settings below
+keep SecureWatch inside those limits and let it sleep when nobody uses it. The first visit after a
+sleep takes longer while it starts.
+
 1. Create a project and choose **Deploy from GitHub repo**, then this repository.
 2. In the same project choose **Create > Database > MySQL**.
 3. Open the SecureWatch service, then **Variables > Raw Editor**, and paste the following. Replace the
@@ -17,8 +23,11 @@ with a MySQL 8 database. These are the steps for [Railway](https://railway.com).
    FORWARD_HEADERS=native
    DEMO_MODE=true
    DB_POOL_SIZE=5
+   SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE=0
+   SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT=60000
    ```
 
 4. Under **Settings > Networking** choose **Generate Domain** and use port 8080.
+5. When the trial ends, open Railway's **Plans** page, choose **Free** and redeploy.
 
 Railway redeploys on every push to `main`.
