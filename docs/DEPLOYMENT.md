@@ -21,14 +21,19 @@ sleep takes longer while it starts.
    JWT_SECRET=replace-with-your-own-long-random-secret
    COOKIE_SECURE=true
    FORWARD_HEADERS=native
+   SERVER_TOMCAT_REMOTEIP_REMOTE_IP_HEADER=X-Real-IP
    DEMO_MODE=true
    DB_POOL_SIZE=5
    SPRING_DATASOURCE_HIKARI_MINIMUM_IDLE=0
    SPRING_DATASOURCE_HIKARI_IDLE_TIMEOUT=60000
    ```
 
+   `X-Real-IP` is where Railway puts the visitor's address. Without that line every visitor appears to
+   come from Railway's own proxy and shares one login limit. `JWT_SECRET` may be left out: a random key
+   is then made at each start, so people sign in again after a restart.
+
 4. Under **Settings > Networking** choose **Generate Domain** and use port 8080.
 5. When the trial ends, open Railway's **Plans** page, choose **Free** and redeploy.
 
 If Railway's GitHub App has access to the repository, it redeploys on every push to `main`. If you pasted
-the public URL instead, redeploy from the service's **Deployments** page.
+the public URL instead, a push does not redeploy. Changing a variable and choosing **Deploy** builds the latest commit.
