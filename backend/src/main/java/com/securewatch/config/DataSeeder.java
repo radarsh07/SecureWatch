@@ -50,8 +50,8 @@ public class DataSeeder implements ApplicationRunner {
     @Override
     public void run(ApplicationArguments args) throws IOException {
         if (users.count() == 0) {
-            addUser("admin", "Asha Verma", Role.ADMIN, properties.seed().adminPassword());
-            addUser("analyst", "Rohan Mehta", Role.ANALYST, properties.seed().analystPassword());
+            addUser("admin", "Adarsh Ray", Role.ADMIN, properties.seed().adminPassword());
+            addUser("analyst", "Rohit Sharma", Role.ANALYST, properties.seed().analystPassword());
         }
         if (events.count() == 0) {
             seedEvents();

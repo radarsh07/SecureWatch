@@ -4,12 +4,6 @@ import Radar from '../components/Radar.jsx'
 import { Field } from '../components/ui.jsx'
 import { useAuth } from '../lib/auth.jsx'
 
-const SHOW_DEMO = import.meta.env.VITE_SHOW_DEMO_LOGINS !== 'false'
-const DEMO = [
-  { name: 'Admin', username: 'admin', password: 'Admin@12345' },
-  { name: 'Security analyst', username: 'analyst', password: 'Analyst@12345' },
-]
-
 /** What the detection rules look for, shown as contacts on the radar. */
 const THREATS = [
   ['Brute-force login', 'HIGH', 34, 0.7],
@@ -67,15 +61,6 @@ export default function Login() {
           </Field>
           {error && <p className="form-error" role="alert">{error}</p>}
           <button className="button primary wide" disabled={busy}>{busy ? 'Signing in…' : 'Sign in'}</button>
-          {SHOW_DEMO && (
-            <div className="demo-logins">
-              <span>Fill in a demo account:</span>
-              {DEMO.map((d) => (
-                <button key={d.username} type="button" className="button"
-                  onClick={() => { setUsername(d.username); setPassword(d.password); setError(null) }}>{d.name}</button>
-              ))}
-            </div>
-          )}
         </form>
       </main>
     </div>

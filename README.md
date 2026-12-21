@@ -70,10 +70,10 @@ You need **Java 17+**, **Node.js 20.19+ or 22+** and a running **MySQL 8**.
 
 ### Demo accounts
 
-| Role | Username | Password |
-|---|---|---|
-| Admin | `admin` | `Admin@12345` |
-| Security Analyst | `analyst` | `Analyst@12345` |
+| Role | Name | Username | Password |
+|---|---|---|---|
+| Admin | Adarsh Ray | `admin` | `Admin@12345` |
+| Security Analyst | Rohit Sharma | `analyst` | `Analyst@12345` |
 
 | | Admin | Analyst |
 |---|---|---|
