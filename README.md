@@ -127,6 +127,7 @@ Everything is set with environment variables.
 | `JWT_SECRET` | random at each start | Signs sessions; at least 32 characters. Set it in production |
 | `COOKIE_SECURE` | `false` | Set to `true` when served over HTTPS |
 | `FORWARD_HEADERS` | `none` | Set to `native` behind a trusted reverse proxy, to see real client addresses |
+| `SERVER_TOMCAT_REMOTEIP_REMOTE_IP_HEADER` | `X-Forwarded-For` | Header that holds the client address when `FORWARD_HEADERS` is `native`. Use `X-Real-IP` on Railway |
 | `SEED_DEMO_DATA` | `true` | Create demo users and sample events in an empty database |
 | `SEED_ADMIN_PASSWORD`, `SEED_ANALYST_PASSWORD` | as above | Passwords for the demo users |
 | `DEMO_MODE` | `false` | For a public demo: locks the demo accounts and shortens visitors' IP addresses |

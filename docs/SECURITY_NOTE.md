@@ -47,6 +47,8 @@ links the events to it as evidence. Overlapping windows are merged, so one long 
   brute-force blocking, injection text in search, stale updates, bad CSV rows and audit tampering.
 - **Browser walkthrough** of the production build with an automated Chrome: every page, both roles,
   light and dark, desktop and phone width.
+- **Live site checks** after deployment: login and cookie flags, role limits, the missing CSRF header, forged
+  address headers, a simulated attack raising an alert, and the audit chain.
 - **Dependency check** of the frontend with `npm audit`, repeated on every push by GitHub Actions.
 
 OWASP ZAP and Burp Suite have not been run against the application yet.
@@ -62,6 +64,7 @@ Issues found while building, reviewing and testing the application:
 | An expired cookie would have made even the login page return 401 | The cookie is only read for API calls, and never for login |
 | `X-Forwarded-For` can be forged to hide an attacker's address | Ignored by default; switched on only behind a trusted proxy |
 | On the public demo, anyone could read other visitors' IP addresses in the audit trail | In demo mode the end of each address is removed before it is stored |
+| On the live site every visitor appeared to come from the host's proxy, so one person's failed logins could have blocked everyone | The address is now read from the header the host itself sets. Tested on the live site: forged `X-Real-IP` and `X-Forwarded-For` headers are ignored |
 | `%` and `_` in the search box acted as SQL wildcards | They are escaped and searched as plain text |
 
 ## 5. Known limits
