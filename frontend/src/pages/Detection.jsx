@@ -1,4 +1,4 @@
-import { Play, ScanSearch } from 'lucide-react'
+import { DoorOpen, Hammer, ScanSearch, SprayCan, Syringe, UserX } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useToast } from '../components/Toast.jsx'
@@ -9,11 +9,11 @@ import { label, plural, SEVERITIES } from '../lib/format.js'
 import { useApi } from '../lib/useApi.js'
 
 const SCENARIOS = [
-  ['BRUTE_FORCE', 'Brute force', '8 failed logins for one account'],
-  ['PASSWORD_SPRAYING', 'Password spraying', '6 accounts tried from one address'],
-  ['ACCOUNT_TAKEOVER', 'Account takeover', 'Failures, then a successful login'],
-  ['ENDPOINT_PROBE', 'Endpoint probing', '7 protected paths requested'],
-  ['INJECTION', 'Injection', 'SQL injection and XSS payloads'],
+  ['BRUTE_FORCE', 'Brute force', '8 failed logins for one account', Hammer],
+  ['PASSWORD_SPRAYING', 'Password spraying', '6 accounts tried from one address', SprayCan],
+  ['ACCOUNT_TAKEOVER', 'Account takeover', 'Failures, then a successful login', UserX],
+  ['ENDPOINT_PROBE', 'Endpoint probing', '7 protected paths requested', DoorOpen],
+  ['INJECTION', 'Injection', 'SQL injection and XSS payloads', Syringe],
 ]
 
 export default function Detection() {
@@ -51,9 +51,9 @@ export default function Detection() {
           <h2>Try it: simulate an attack</h2>
           <p className="panel-note">Adds realistic events from a made-up address. Nothing is sent over the network.</p>
           <div className="scenarios">
-            {SCENARIOS.map(([key, name, text]) => (
+            {SCENARIOS.map(([key, name, text, Icon]) => (
               <button key={key} onClick={() => simulate(key, name)} disabled={busy}>
-                <Play size={15} aria-hidden="true" /><strong>{name}</strong><span>{text}</span>
+                <Icon size={20} aria-hidden="true" /><strong>{name}</strong><span>{text}</span>
               </button>
             ))}
           </div>

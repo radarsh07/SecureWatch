@@ -4,8 +4,7 @@
   try {
     saved = localStorage.getItem('securewatch-theme')
   } catch (e) {
-    /* storage is blocked: follow the system */
+    /* storage is blocked: use the default */
   }
-  var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
-  document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+  document.documentElement.dataset.theme = saved === 'light' ? 'light' : 'dark'
 })()

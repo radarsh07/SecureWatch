@@ -30,7 +30,8 @@ take a moment while the free server wakes up)
 - **Tamper-evident audit trail**: a hash chain shows if anyone changed the log in the database
 - **Self-monitoring**: failed logins to SecureWatch itself become security events
 - Editable rules mapped to MITRE ATT&CK, CSV import and export, user management
-- Light and dark themes, phone layout, live updates, API docs at `/api/docs`
+- Live threat radar: every active alert is a dot you can open, and more severe alerts sit closer to the centre
+- Dark and light themes, phone layout, live updates, API docs at `/api/docs`
 
 ## Run it
 
@@ -139,12 +140,14 @@ Everything is set with environment variables.
 
 ## Screenshots
 
+![The whole dashboard](docs/screenshots/11-dashboard-dark.png)
+
 | | |
 |---|---|
 | ![Sign in](docs/screenshots/01-login.png) Sign in | ![Events](docs/screenshots/03-events.png) Events |
 | ![Event review](docs/screenshots/04-event-review.png) Reviewing an event | ![Alerts](docs/screenshots/05-alerts.png) Alerts |
 | ![Alert](docs/screenshots/06-alert-detail.png) Investigating an alert | ![Detection](docs/screenshots/07-detection.png) Detection rules and simulator |
 | ![IP](docs/screenshots/08-ip-profile.png) IP investigation | ![Audit](docs/screenshots/09-audit.png) Audit trail |
-| ![Users](docs/screenshots/10-users.png) Users | ![Dark](docs/screenshots/11-dashboard-dark.png) Dark theme, as analyst |
+| ![Users](docs/screenshots/10-users.png) Users | ![Light](docs/screenshots/11-dashboard-light.png) Light theme, as analyst |
 
 <img src="docs/screenshots/12-mobile.png" alt="Phone layout" width="280">

@@ -1,6 +1,8 @@
 import { useNavigate, useParams, Link } from 'react-router-dom'
 import AlertList from '../components/AlertList.jsx'
 import Bars from '../components/Bars.jsx'
+import CountUp from '../components/CountUp.jsx'
+import Ring from '../components/Ring.jsx'
 import { Empty, LoadError, PageHeader, Skeleton, Time } from '../components/ui.jsx'
 import { query } from '../lib/api.js'
 import { formatNumber, label } from '../lib/format.js'
@@ -22,9 +24,11 @@ export default function IpProfile() {
       <div className="ip-grid">
         <section className="panel risk">
           <h2>Risk score</h2>
-          <strong className="risk-score">{data.riskScore}<small> / 100</small></strong>
-          <div className="risk-track"><span className={`risk-${level}`} style={{ width: `${data.riskScore}%` }} /></div>
-          <p>{text}. The score adds up this address's active alerts by severity.</p>
+          <Ring total={100} parts={[{ key: 'risk', value: data.riskScore, className: `risk-${level}` }]}>
+            <strong className="risk-score"><CountUp value={data.riskScore} /></strong>
+            <span>of 100</span>
+          </Ring>
+          <p><strong>{text}.</strong> The score adds up this address's active alerts by severity.</p>
         </section>
         <section className="panel">
           <h2>Activity</h2>

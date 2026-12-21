@@ -2,13 +2,38 @@ import { ArrowRight } from 'lucide-react'
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import Bars from '../components/Bars.jsx'
+import CountUp from '../components/CountUp.jsx'
+import Radar from '../components/Radar.jsx'
+import Ring from '../components/Ring.jsx'
 import Timeline from '../components/Timeline.jsx'
 import { Ip, LoadError, PageHeader, Severity, Skeleton, Status } from '../components/ui.jsx'
-import { ALERT_STATUSES, formatNumber, label, SEVERITIES, timeAgo } from '../lib/format.js'
+import { ALERT_STATUSES, formatNumber, label, plural, SEVERITIES, timeAgo } from '../lib/format.js'
 import { useApi } from '../lib/useApi.js'
 
 const RANGES = [['DAY', '24 hours'], ['WEEK', '7 days'], ['MONTH', '30 days']]
 const RANGE_TEXT = { DAY: 'last 24 hours', WEEK: 'last 7 days', MONTH: 'last 30 days' }
+const DISTANCE = { CRITICAL: 0.3, HIGH: 0.52, MEDIUM: 0.73, LOW: 0.92 }
+
+/** Every active alert on a radar: the more severe, the closer to the centre. */
+function ThreatRadar({ total }) {
+  const { data } = useApi('/alerts?status=OPEN,INVESTIGATING&size=24', { poll: 15000 })
+  const blips = (data?.items ?? []).map((a, i) => ({
+    key: a.id, severity: a.severity, radius: DISTANCE[a.severity], to: `/alerts/${a.id}`,
+    angle: (i * 137.5 + 40) % 360, // the golden angle spreads the dots out evenly
+    name: `${label(a.severity)}: ${a.title}`,
+  }))
+  return (
+    <section className="panel threat on-dark">
+      <div className="threat-text">
+        <h2>Active threats</h2>
+        <strong className="threat-count"><CountUp value={total} /></strong>
+        <p>{total ? `${plural(total, 'alert').replace(/^\S+ /, '')} waiting for a decision. Closer to the centre is more severe. Select a dot to open it.${total > 24 ? ' Showing the first 24.' : ''}`
+          : 'All clear. Every alert found so far is closed.'}</p>
+      </div>
+      <Radar blips={blips} rings={Object.values(DISTANCE).concat(1)} />
+    </section>
+  )
+}
 
 function Trend({ now, before }) {
   if (!before) return <>No events in the period before</>
@@ -32,30 +57,34 @@ export default function Dashboard() {
       </PageHeader>
       {!data ? (error ? <LoadError error={error} onRetry={reload} /> : <Skeleton rows={10} />) : (
         <div className={stale ? 'dashboard is-stale' : 'dashboard'}>
-          <section className="panel summary" aria-label="Summary">
-            <Link to="/events" className="figure">
-              <span>Total events</span>
-              <strong>{formatNumber(data.totalEvents)}</strong>
-              <small>{formatNumber(data.newEvents)} not reviewed yet</small>
-            </Link>
-            <div className="figure">
-              <span>Events, {RANGE_TEXT[range]}</span>
-              <strong>{formatNumber(data.eventsInRange)}</strong>
-              <small><Trend now={data.eventsInRange} before={data.eventsInPreviousRange} /></small>
-            </div>
-            <div className="severity-figures">
-              <span>Active alerts by severity</span>
-              <div>
-                {SEVERITIES.map((s) => (
-                  <Link key={s} to={`/alerts?severity=${s}`} className={data.activeAlertsBySeverity[s] ? undefined : 'is-zero'}>
-                    <strong>{data.activeAlertsBySeverity[s]}</strong>
-                    <Severity value={s} />
-                    <small>{data.alertsBySeverity[s]} in total</small>
-                  </Link>
-                ))}
+          <div className="hero">
+            <ThreatRadar total={data.activeAlerts} />
+            <div className="tiles">
+              <Link to="/events" className="panel figure">
+                <span>Total events</span>
+                <strong><CountUp value={data.totalEvents} /></strong>
+                <small>{formatNumber(data.newEvents)} not reviewed yet</small>
+              </Link>
+              <div className="panel figure">
+                <span>Events, {RANGE_TEXT[range]}</span>
+                <strong><CountUp value={data.eventsInRange} /></strong>
+                <small><Trend now={data.eventsInRange} before={data.eventsInPreviousRange} /></small>
               </div>
+              {SEVERITIES.map((s) => {
+                const active = data.activeAlertsBySeverity[s]
+                const all = data.alertsBySeverity[s]
+                return (
+                  <Link key={s} to={`/alerts?severity=${s}`}
+                    className={`panel figure severity-tile sev-${s.toLowerCase()}${active ? '' : ' is-zero'}`}>
+                    <Severity value={s} />
+                    <strong><CountUp value={active} /></strong>
+                    <small>active, {all} in total</small>
+                    <span className="meter" aria-hidden="true"><span style={{ width: `${all ? (active / all) * 100 : 0}%` }} /></span>
+                  </Link>
+                )
+              })}
             </div>
-          </section>
+          </div>
 
           <section className="panel">
             <h2>Events over time</h2>
@@ -83,11 +112,11 @@ export default function Dashboard() {
 
             <section className="panel">
               <h2>Alert status</h2>
-              <div className="split-bar" aria-hidden="true">
-                {ALERT_STATUSES.filter((s) => data.alertsByStatus[s]).map((s) => (
-                  <span key={s} className={`fill-${s.toLowerCase()}`} style={{ flexGrow: data.alertsByStatus[s] }} />
-                ))}
-              </div>
+              <Ring total={ALERT_STATUSES.reduce((sum, s) => sum + data.alertsByStatus[s], 0)}
+                parts={ALERT_STATUSES.map((s) => ({ key: s, value: data.alertsByStatus[s], className: `fill-${s.toLowerCase()}` }))}>
+                <strong><CountUp value={ALERT_STATUSES.reduce((sum, s) => sum + data.alertsByStatus[s], 0)} /></strong>
+                <span>alerts</span>
+              </Ring>
               <ul className="legend">
                 {ALERT_STATUSES.map((s) => (
                   <li key={s}>

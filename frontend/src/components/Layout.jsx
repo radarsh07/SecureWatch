@@ -82,9 +82,12 @@ export default function Layout() {
             ))}
           </nav>
           <div className="account">
-            <div className="account-name">
-              <strong>{user.fullName}</strong>
-              <span>{label(user.role)}</span>
+            <div className="account-who">
+              <span className="avatar" aria-hidden="true">{user.fullName.split(' ').map((w) => w[0]).slice(0, 2).join('')}</span>
+              <div className="account-name">
+                <strong>{user.fullName}</strong>
+                <span>{label(user.role)}</span>
+              </div>
             </div>
             <div className="account-actions">
               <button className="icon-button" onClick={toggleTheme}
@@ -101,7 +104,7 @@ export default function Layout() {
           </div>
         </div>
       </aside>
-      <main id="main" tabIndex={-1}><Outlet /></main>
+      <main id="main" tabIndex={-1}><div className="page" key={location.pathname}><Outlet /></div></main>
       {changingPassword && <PasswordModal onClose={() => setChangingPassword(false)} />}
     </div>
   )

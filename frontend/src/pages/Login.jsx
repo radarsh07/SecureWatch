@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import Logo from '../components/Logo.jsx'
+import Radar from '../components/Radar.jsx'
 import { Field } from '../components/ui.jsx'
 import { useAuth } from '../lib/auth.jsx'
 
@@ -8,6 +9,16 @@ const DEMO = [
   { name: 'Admin', username: 'admin', password: 'Admin@12345' },
   { name: 'Security analyst', username: 'analyst', password: 'Analyst@12345' },
 ]
+
+/** What the detection rules look for, shown as contacts on the radar. */
+const THREATS = [
+  ['Brute-force login', 'HIGH', 34, 0.7],
+  ['Password spraying', 'CRITICAL', 76, 0.42],
+  ['Port scan', 'MEDIUM', 144, 0.72],
+  ['Injection attack', 'CRITICAL', 340, 0.36],
+  ['Bulk data export', 'MEDIUM', 107, 0.6],
+  ['Rate-limit abuse', 'LOW', 312, 0.7],
+].map(([name, severity, angle, radius]) => ({ key: name, name, severity, angle, radius }))
 
 export default function Login() {
   const { login, expired } = useAuth()
@@ -33,21 +44,14 @@ export default function Login() {
   }
 
   return (
-    <div className="login">
+    <div className="login on-dark">
+      <div className="login-radar" aria-hidden="true"><Radar blips={THREATS} /></div>
       <section className="login-intro">
         <div className="brand"><Logo size={34} /> SecureWatch</div>
         <div>
           <h1>See the attack while it is still an attempt.</h1>
           <p>Review security events, let the detection rules find the suspicious ones, and follow every alert to a decision.</p>
         </div>
-        <svg className="login-dial" viewBox="0 0 400 400" aria-hidden="true">
-          {[60, 110, 160, 195].map((r) => <circle key={r} cx="200" cy="200" r={r} />)}
-          <path d="M200 200 338 62" />
-          <circle className="dot hot" cx="292" cy="139" r="7" />
-          <circle className="dot" cx="118" cy="126" r="5" />
-          <circle className="dot" cx="246" cy="300" r="5" />
-          <circle className="dot" cx="80" cy="240" r="4" />
-        </svg>
       </section>
       <main className="login-form">
         <form className="form" onSubmit={submit}>

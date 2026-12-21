@@ -27,7 +27,7 @@ export default function Timeline({ buckets, range }) {
         {SEVERITIES.map((severity) => (
           <Fragment key={severity}>
             <div className="lane-label"><Severity value={severity} /></div>
-            {buckets.map((b) => {
+            {buckets.map((b, i) => {
               const count = b.counts[severity]
               const text = `${plural(count, `${label(severity).toLowerCase()} event`)}, ${span(b)}`
               if (!count) {
@@ -35,7 +35,7 @@ export default function Timeline({ buckets, range }) {
               }
               return (
                 <button key={b.from} className={`cell sev-${severity.toLowerCase()}`} aria-label={`${text}. Show events`}
-                  style={{ '--strength': 0.3 + 0.7 * Math.sqrt(count / max) }}
+                  style={{ '--strength': 0.3 + 0.7 * Math.sqrt(count / max), '--i': i }}
                   onMouseEnter={(e) => showTip(e.currentTarget, text)} onFocus={(e) => showTip(e.currentTarget, text)}
                   onBlur={() => setTip(null)}
                   onClick={() => navigate('/events' + query({ severity, from: b.from, to: b.to }))} />

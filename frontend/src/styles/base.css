@@ -23,32 +23,39 @@
   --shadow: 0 16px 48px rgb(10 30 24 / 0.22);
   --sans: 'IBM Plex Sans', system-ui, sans-serif;
   --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --glow: transparent;
+  --panel-top: var(--surface);
+  --panel-shadow: 0 1px 2px rgb(10 30 24 / 0.05), 0 8px 24px rgb(10 30 24 / 0.05);
   color-scheme: light;
 }
-:root[data-theme='dark'] {
-  --bg: #0c1311;
-  --surface: #141d1a;
-  --raised: #1a2521;
-  --ink: #e4ece8;
-  --muted: #9bada5;
-  --line: #26332e;
-  --line-strong: #41524b;
-  --accent: #5fd0b4;
+:root[data-theme='dark'], .on-dark {
+  --bg: #060d0b;
+  --surface: #0d1815;
+  --raised: #14231f;
+  --ink: #e8f3ee;
+  --muted: #94aaa1;
+  --line: #1c2f29;
+  --line-strong: #365047;
+  --accent: #4fe3c1;
   --accent-ink: #08201a;
-  --accent-soft: #173a32;
-  --side: #0f1a17;
-  --side-active: #1d332c;
+  --accent-soft: #103c32;
+  --side: #08120f;
+  --side-active: #12312a;
   --danger-ink: #ff8f8f;
   --good-ink: #53c556;
   --shadow: 0 16px 48px rgb(0 0 0 / 0.6);
+  --glow: rgb(79 227 193 / 0.35);
+  --panel-top: #11211c;
+  --panel-shadow: 0 12px 32px rgb(0 0 0 / 0.28);
   color-scheme: dark;
 }
+.on-dark { color: var(--ink); }
 
 *, *::before, *::after { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+body { margin: 0; background: var(--bg) radial-gradient(1100px 620px at 78% -180px, color-mix(in srgb, var(--accent) 13%, transparent), transparent) no-repeat; color: var(--ink); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
 h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; }
 ul, ol { list-style: none; }
-h1 { font-size: 1.65rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+h1 { font-size: 2rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
 h2 { font-size: 1rem; font-weight: 600; }
 a { color: var(--accent); text-decoration: none; }
 a:hover { text-decoration: underline; }
