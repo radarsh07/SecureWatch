@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17, cache: maven }
+      - run: mvn -B test
+        working-directory: backend
+
+  frontend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: frontend/package-lock.json }
+      - run: npm ci && npm audit && npm run build
+        working-directory: frontend
+
+  # Starts the real thing: Docker image plus MySQL, then signs in.
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach
+      - name: Sign in and load the dashboard
+        run: |
+          for i in $(seq 60); do curl -sf localhost:8080/actuator/health && break; sleep 2; done
+          curl -sf localhost:8080/ | grep -q '<title>SecureWatch</title>'
+          curl -sf -c jar -H 'X-Requested-With: SecureWatch' -H 'Content-Type: application/json' \
+            -d '{"username":"admin","password":"Admin@12345"}' localhost:8080/api/auth/login
+          curl -sf -b jar 'localhost:8080/api/dashboard?range=WEEK' | grep -q totalEvents
+      - if: failure()
+        run: docker compose logs

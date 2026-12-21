@@ -1,0 +1,73 @@
+spring:
+  application:
+    name: securewatch
+  datasource:
+    url: ${DB_URL:jdbc:mysql://localhost:3306/securewatch?createDatabaseIfNotExist=true&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: ${DB_POOL_SIZE:10}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.jdbc.time_zone: UTC
+      hibernate.jdbc.batch_size: 50
+      hibernate.order_inserts: true
+  servlet:
+    multipart:
+      max-file-size: 2MB
+      max-request-size: 2MB
+  jackson:
+    deserialization:
+      fail-on-unknown-properties: true
+
+server:
+  port: ${PORT:8080}
+  # Set to "native" only when the app really sits behind a reverse proxy;
+  # otherwise a client could spoof its address with X-Forwarded-For.
+  forward-headers-strategy: ${FORWARD_HEADERS:none}
+  error:
+    include-message: never
+    include-stacktrace: never
+  compression:
+    enabled: true
+    mime-types: application/json,text/html,text/css,application/javascript,text/javascript,image/svg+xml
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+
+springdoc:
+  swagger-ui:
+    path: /api/docs
+  api-docs:
+    path: /api/openapi
+    enabled: ${API_DOCS_ENABLED:true}
+
+securewatch:
+  jwt:
+    # At least 32 characters. If blank, a random key is generated at start-up
+    # (fine for development: sessions simply end when the server restarts).
+    secret: ${JWT_SECRET:}
+    ttl: ${JWT_TTL:8h}
+  cookie:
+    secure: ${COOKIE_SECURE:false}
+  cors:
+    allowed-origins: ${CORS_ORIGINS:http://localhost:5173}
+  login:
+    max-attempts: 5
+    max-attempts-per-ip: 20
+    window: 15m
+  seed:
+    enabled: ${SEED_DEMO_DATA:true}
+    admin-password: ${SEED_ADMIN_PASSWORD:Admin@12345}
+    analyst-password: ${SEED_ANALYST_PASSWORD:Analyst@12345}
+  # Protects the shared demo accounts from being edited on a public demo.
+  demo-mode: ${DEMO_MODE:false}

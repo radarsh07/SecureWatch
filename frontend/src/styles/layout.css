@@ -1,0 +1,32 @@
+.shell { display: grid; grid-template-columns: 224px minmax(0, 1fr); min-height: 100vh; }
+.sidebar { position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; background: var(--side); color: var(--side-ink); padding: 20px 12px 12px; }
+.sidebar :focus-visible { outline-color: #5fd0b4; }
+.sidebar-top { display: flex; align-items: center; justify-content: space-between; padding: 0 8px 22px; }
+.brand { display: flex; align-items: center; gap: 10px; color: #5fd0b4; font-weight: 600; font-size: 1.1rem; letter-spacing: -0.01em; }
+.brand:hover { text-decoration: none; }
+.sidebar-content { flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 0; overflow-y: auto; }
+.sidebar nav { display: grid; gap: 2px; }
+.sidebar nav a { display: flex; align-items: center; gap: 11px; padding: 9px 10px; border-radius: 7px; color: var(--side-muted); font-weight: 500; }
+.sidebar nav a:hover { color: var(--side-ink); text-decoration: none; }
+.sidebar nav a.active { background: var(--side-active); color: #fff; }
+.nav-count { margin-left: auto; min-width: 22px; padding: 0 6px; border-radius: 11px; background: #c93233; color: #fff; font-size: 0.78rem; line-height: 20px; text-align: center; font-variant-numeric: tabular-nums; }
+.account { border-top: 1px solid var(--side-active); padding: 14px 8px 4px; margin-top: 16px; }
+.account-name { display: grid; line-height: 1.35; }
+.account-name span { color: var(--side-muted); font-size: 0.86rem; }
+.account-actions { display: flex; gap: 4px; margin: 8px 0 0 -8px; }
+.sidebar .icon-button { color: var(--side-muted); }
+.sidebar .icon-button:hover { color: #fff; background: var(--side-active); }
+.sidebar .menu-button { display: none; }
+main { padding: 28px 32px 48px; max-width: 1480px; width: 100%; min-width: 0; }
+.skip-link { position: absolute; left: 12px; top: -60px; z-index: 20; background: var(--surface); padding: 8px 14px; border-radius: 7px; }
+.skip-link:focus { top: 12px; }
+
+@media (max-width: 900px) {
+  .shell { display: block; }
+  .sidebar { height: auto; padding: 10px 12px; z-index: 10; }
+  .sidebar-top { padding: 0 4px; }
+  .sidebar .menu-button { display: grid; }
+  .sidebar-content { display: none; }
+  .sidebar.is-open .sidebar-content { display: block; padding-top: 12px; }
+  main { padding: 20px 16px 40px; }
+}

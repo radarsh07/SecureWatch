@@ -1,0 +1,67 @@
+:root {
+  --bg: #f2f5f3;
+  --surface: #ffffff;
+  --raised: #f7f9f8;
+  --ink: #13211d;
+  --muted: #56665f;
+  --line: #dbe2de;
+  --line-strong: #b9c5bf;
+  --accent: #0c6b58;
+  --accent-ink: #ffffff;
+  --accent-soft: #dff0ea;
+  --side: #0f2a24;
+  --side-ink: #dcebe5;
+  --side-muted: #91aea4;
+  --side-active: #1b3f37;
+  --critical: #dc3c3d;
+  --high: #f18a59;
+  --medium: #fbb315;
+  --low: #519ced;
+  --good: #0aac23;
+  --danger-ink: #b32526;
+  --good-ink: #006c10;
+  --shadow: 0 16px 48px rgb(10 30 24 / 0.22);
+  --sans: 'IBM Plex Sans', system-ui, sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, monospace;
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  --bg: #0c1311;
+  --surface: #141d1a;
+  --raised: #1a2521;
+  --ink: #e4ece8;
+  --muted: #9bada5;
+  --line: #26332e;
+  --line-strong: #41524b;
+  --accent: #5fd0b4;
+  --accent-ink: #08201a;
+  --accent-soft: #173a32;
+  --side: #0f1a17;
+  --side-active: #1d332c;
+  --danger-ink: #ff8f8f;
+  --good-ink: #53c556;
+  --shadow: 0 16px 48px rgb(0 0 0 / 0.6);
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 15px/1.5 var(--sans); -webkit-font-smoothing: antialiased; }
+h1, h2, p, ul, ol, dl, dd { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+h1 { font-size: 1.65rem; font-weight: 600; line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+h2 { font-size: 1rem; font-weight: 600; }
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+main:focus { outline: none; }
+.mono { font-family: var(--mono); font-size: 0.92em; }
+.nowrap { white-space: nowrap; }
+.quiet { color: var(--muted); font-weight: 400; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.boot { min-height: 100vh; display: grid; place-items: center; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
