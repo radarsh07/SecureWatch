@@ -42,7 +42,7 @@ links the events to it as evidence. Overlapping windows are merged, so one long 
 
 ## 3. Testing
 
-- **28 automated tests** (`mvn test`) run detection, and the API through the real security filters:
+- **30 automated tests** (`mvn test`) run detection, and the API through the real security filters:
   tampered tokens, reuse of a signed-out session, analyst access to admin routes, missing CSRF header,
   brute-force blocking, injection text in search, stale updates, bad CSV rows and audit tampering.
 - **Browser walkthrough** of the production build with an automated Chrome: every page, both roles,
@@ -61,6 +61,7 @@ Issues found while building, reviewing and testing the application:
 | Spring's bearer-token support turns off CSRF checks when a token is present, which is unsafe if the token is in a cookie | Replaced with a filter that always requires the custom header |
 | An expired cookie would have made even the login page return 401 | The cookie is only read for API calls, and never for login |
 | `X-Forwarded-For` can be forged to hide an attacker's address | Ignored by default; switched on only behind a trusted proxy |
+| On the public demo, anyone could read other visitors' IP addresses in the audit trail | In demo mode the end of each address is removed before it is stored |
 | `%` and `_` in the search box acted as SQL wildcards | They are escaped and searched as plain text |
 
 ## 5. Known limits

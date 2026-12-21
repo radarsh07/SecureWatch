@@ -9,7 +9,7 @@ includes $5 of usage a month; if that runs out, the site stops until the next mo
 keep SecureWatch inside those limits and let it sleep when nobody uses it. The first visit after a
 sleep takes longer while it starts.
 
-1. Create a project and choose **Deploy from GitHub repo**, then this repository.
+1. Create a project and choose **Deploy from GitHub repo**, then this repository (or paste its public URL).
 2. In the same project choose **Create > Database > MySQL**.
 3. Open the SecureWatch service, then **Variables > Raw Editor**, and paste the following. Replace the
    secret with your own random text of at least 32 characters.
@@ -30,4 +30,5 @@ sleep takes longer while it starts.
 4. Under **Settings > Networking** choose **Generate Domain** and use port 8080.
 5. When the trial ends, open Railway's **Plans** page, choose **Free** and redeploy.
 
-Railway redeploys on every push to `main`.
+If Railway's GitHub App has access to the repository, it redeploys on every push to `main`. If you pasted
+the public URL instead, redeploy from the service's **Deployments** page.

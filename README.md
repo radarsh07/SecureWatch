@@ -5,6 +5,9 @@ raises alerts, and lets an administrator or security analyst investigate each on
 
 Built for the TARS Technologies practical assignment.
 
+**Live demo: https://securewatch-production.up.railway.app** (demo accounts below; the first visit may
+take a moment while the free server wakes up)
+
 **Java 17 · Spring Boot 3.5 · React 18 · MySQL 8**
 
 ![Dashboard](docs/screenshots/02-dashboard.png)
@@ -91,7 +94,7 @@ cd backend
 .\mvnw.cmd test
 ```
 
-28 tests, using an in-memory database, so MySQL is not needed. GitHub Actions runs them on every push and
+30 tests, using an in-memory database, so MySQL is not needed. GitHub Actions runs them on every push and
 also starts the full Docker setup with MySQL.
 
 ## Project structure
@@ -125,7 +128,7 @@ Everything is set with environment variables.
 | `FORWARD_HEADERS` | `none` | Set to `native` behind a trusted reverse proxy, to see real client addresses |
 | `SEED_DEMO_DATA` | `true` | Create demo users and sample events in an empty database |
 | `SEED_ADMIN_PASSWORD`, `SEED_ANALYST_PASSWORD` | as above | Passwords for the demo users |
-| `DEMO_MODE` | `false` | Stops visitors of a public demo from changing the demo accounts |
+| `DEMO_MODE` | `false` | For a public demo: locks the demo accounts and shortens visitors' IP addresses |
 
 ## More
 
